@@ -1,0 +1,15 @@
+{
+  "name": "asser-toolkit",
+  "version": "1.0.0",
+  "description": "AI productivity toolkit — includes MARCH-inspired hallucination detection and more",
+  "author": {
+    "name": "Asser"
+  },
+  "keywords": [
+    "self-check",
+    "hallucination",
+    "verification",
+    "MARCH",
+    "fact-checking"
+  ]
+}
