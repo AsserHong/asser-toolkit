@@ -1,7 +1,7 @@
 {
   "name": "asser-toolkit",
-  "version": "1.0.0",
-  "description": "AI productivity toolkit — includes MARCH-inspired hallucination detection and more",
+  "version": "1.1.0",
+  "description": "AI productivity toolkit — hallucination detection, diagram generation, skill store, and LLM codebase indexing",
   "author": {
     "name": "Asser"
   },
@@ -10,6 +10,9 @@
     "hallucination",
     "verification",
     "MARCH",
-    "fact-checking"
+    "fact-checking",
+    "index-repo",
+    "llm-index",
+    "codebase-navigation"
   ]
 }

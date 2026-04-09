@@ -1,6 +1,6 @@
 # asser-toolkit
 
-AI productivity toolkit plugin for Claude Code. Hallucination detection, diagram generation, and a community skill store — all in one install.
+AI productivity toolkit plugin for Claude Code. Hallucination detection, diagram generation, LLM codebase indexing, and a community skill store — all in one install.
 
 ## Installation
 
@@ -60,6 +60,38 @@ Generate Excalidraw diagrams from natural language descriptions. Outputs `.excal
 - Auto layout with consistent spacing and color scheme
 - Optional icon library integration (AWS, GCP, etc.) via Python scripts
 - Outputs standard `.excalidraw` format compatible with excalidraw.com and VS Code extension
+
+---
+
+### /index-repo
+
+Generate universal LLM index files for efficient AI-assisted codebase navigation across all major tools (Claude Code, Codex, Copilot, Cursor, Windsurf, Gemini CLI).
+
+**What it does:**
+- Creates `.llm-index/INDEX.md` — a concept-to-file lookup table mapping symbols to file paths, line numbers, and type signatures
+- Generates thin wrapper files for each LLM tool (AGENTS.md, CLAUDE.md, GEMINI.md, .cursor/rules/, etc.)
+- Optionally benchmarks indexing effectiveness with auto-generated questions
+
+**Usage:**
+```
+/index-repo                                    # Default: generate for Claude + Codex
+/index-repo --tools all                        # Generate for all supported tools
+/index-repo --tools claude,cursor,copilot      # Pick specific tools
+/index-repo --benchmark                        # Include efficiency benchmark
+/index-repo --subdirs                          # Generate per-module indexes
+/index-repo --target /path/to/repo             # Index a different repo
+```
+
+**Supported languages:** TypeScript/JavaScript, Python, Rust, Go, Java, and more.
+
+**Size-aware strategies:**
+
+| Repo Size | Source Files | Strategy |
+|-----------|-------------|----------|
+| Small | <30 | All symbols, flat table |
+| Medium | 30-300 | Top 10 concepts, optional module indexes |
+| Large | 300-2000 | Parallel scanning, top 20 concepts |
+| Huge | >2000 | Entry points only, module stubs |
 
 ---
 
